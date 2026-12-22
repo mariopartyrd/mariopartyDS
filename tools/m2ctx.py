@@ -43,11 +43,13 @@ includes = re.findall(INCLUDE_REGEX, contents, flags=re.MULTILINE)
 
 _, suffix = os.path.splitext(args.file)
 
-with tempfile.NamedTemporaryFile(delete=True, suffix=suffix) as tmp_file:
-    # Write includes
-    for include in includes:
-        tmp_file.write(f'#include {include}\n'.encode())
-    tmp_file.flush()
+# Windows can't open a temporary file a second time while it's still open, so close it first
+tmp_file = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
+try:
+    with tmp_file:
+        # Write includes
+        for include in includes:
+            tmp_file.write(f'#include {include}\n'.encode())
 
     # Run preprocessor
     try:
@@ -57,11 +59,17 @@ with tempfile.NamedTemporaryFile(delete=True, suffix=suffix) as tmp_file:
             *CXX_FLAGS,
             tmp_file.name
         ], cwd=root_dir, encoding=args.encoding)
+    except FileNotFoundError:
+        eprint("m2ctx needs gcc for its preprocessor, and gcc isn't on the PATH.")
+        eprint("On Windows, install MinGW-w64 (for example with MSYS2) and add its bin folder to the PATH.")
+        exit(1)
     except subprocess.CalledProcessError as e:
         eprint(f"Failed to preprocess '{args.file}'")
         if args.verbose: eprint(e)
         else: eprint("Use -v for more verbose error output")
         exit(1)
+finally:
+    os.unlink(tmp_file.name)
 
 lines = ctx.splitlines(True)
 for i in reversed(range(len(lines))):

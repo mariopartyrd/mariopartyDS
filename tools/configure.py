@@ -23,7 +23,7 @@ args = parser.parse_args()
 
 # Config
 GAME = "mpds"
-DSD_VERSION = 'v0.7.0'
+DSD_VERSION = 'v0.12.1'
 WIBO_VERSION = '0.6.16'
 OBJDIFF_VERSION = 'v2.7.1'
 MWCC_VERSION = "2.0/sp1p5"
@@ -50,6 +50,7 @@ CC_FLAGS = " ".join([
 LD_FLAGS = " ".join([
     "-proc arm946e",        # Target processor
     "-nostdlib",            # No C/C++ standard library
+    "-nodead",              # Keep overlays that nothing references directly
     "-interworking",        # Enable ARM/Thumb interworking
     "-m Entry",             # Set entry function
     "-map closure,unused",  # Generate map file
@@ -150,7 +151,7 @@ class Project:
         ]
 
     def arm9_lcf(self) -> Path:
-        return self.game_build / "linker_script.lcf"
+        return self.game_build / "arm9.lcf"
 
     def arm9_objects_txt(self) -> Path:
         return self.game_build / "objects.txt"
@@ -214,7 +215,7 @@ def main():
 
         n.rule(
             name="lcf",
-            command=f"{DSD} lcf -c $config_path --lcf-file $lcf_file --objects-file $objects_file"
+            command=f"{DSD} lcf -c $config_path"
         )
         n.newline()
 
@@ -279,6 +280,9 @@ def main():
         add_mwld_and_rom_builds(n, project)
         add_check_builds(n, project)
         add_objdiff_builds(n, project)
+
+        # Context files for decomp.me need gcc, so only build them when asked: ninja ctx
+        n.default(["sha1", "check", "report"])
 
 
 def add_download_tool_builds(n: ninja_syntax.Writer):
@@ -372,7 +376,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     rom_config_file = str(project.build_rom_config())
     n.build(
         inputs=elf_file,
-        implicit=DSD,
+        implicit=[DSD, str(project.arm9_config_yaml())],
         rule="rom_config",
         outputs=rom_config_file,
         variables={
@@ -409,6 +413,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 
 
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[Path]):
+    ctx_files = []
     for source_file in get_c_cpp_files([src_path, libs_path]):
         src_obj_path = project.game_build / source_file
         cc_flags = []
@@ -436,6 +441,14 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             outputs=ctx_file,
         )
         n.newline()
+        ctx_files.append(ctx_file)
+
+    n.build(
+        inputs=ctx_files,
+        rule="phony",
+        outputs="ctx",
+    )
+    n.newline()
 
 
 def get_c_cpp_files(dirs: list[Path]):
@@ -526,7 +539,8 @@ def add_check_builds(n: ninja_syntax.Writer, project: Project):
 def add_objdiff_builds(n: ninja_syntax.Writer, project: Project):
     n.build(
         inputs=project.dsd_configs(),
-        implicit=DSD,
+        # The report reads the delinked objects, so delink first
+        implicit=[DSD, str(project.arm9_delinks() / "delink.yaml")],
         rule="objdiff",
         outputs="objdiff.json",
         variables={
@@ -544,7 +558,7 @@ def add_objdiff_builds(n: ninja_syntax.Writer, project: Project):
 
     n.build(
         inputs=["objdiff.json"],
-        implicit=[OBJDIFF] + project.source_object_files(),
+        implicit=[OBJDIFF, str(project.arm9_delink_yaml())] + project.source_object_files(),
         rule="objdiff_report",
         outputs=str(project.objdiff_report()),
     )

@@ -3531,17 +3531,17 @@ from:0x0201de68 kind:load to:0x020c8058 module:main
 from:0x0201de7c kind:arm_call to:0x0201ddf8 module:main
 from:0x0201df0c kind:arm_call to:0x0201de04 module:main
 from:0x0201df28 kind:load to:0x020c8058 module:main
-from:0x0201df2c kind:load to:0x020c8098 module:main
+from:0x0201df2c kind:load to:0x020c8058 add:0x40 module:main
 from:0x0201df30 kind:load to:0x020c8058 module:main
 from:0x0201df68 kind:arm_call to:0x0201e1e8 module:main
-from:0x0201df84 kind:load to:0x020c80e0 module:main
-from:0x0201df88 kind:load to:0x020c8098 module:main
+from:0x0201df84 kind:load to:0x020c8058 add:0x88 module:main
+from:0x0201df88 kind:load to:0x020c8058 add:0x40 module:main
 from:0x0201df98 kind:load to:0x020c8058 module:main
-from:0x0201dfe8 kind:load to:0x020c80e0 module:main
+from:0x0201dfe8 kind:load to:0x020c8058 add:0x88 module:main
 from:0x0201dfec kind:load to:0x020c8058 module:main
 from:0x0201e06c kind:load to:0x020c8058 module:main
-from:0x0201e070 kind:load to:0x020c8098 module:main
-from:0x0201e0e0 kind:load to:0x020c8098 module:main
+from:0x0201e070 kind:load to:0x020c8058 add:0x40 module:main
+from:0x0201e0e0 kind:load to:0x020c8058 add:0x40 module:main
 from:0x0201e130 kind:arm_call to:0x0201dff0 module:main
 from:0x0201e148 kind:arm_call to:0x02065558 module:main
 from:0x0201e188 kind:arm_call to:0x0201e074 module:main
@@ -16681,7 +16681,7 @@ from:0x020820d4 kind:arm_call to:0x02082290 module:main
 from:0x02082278 kind:arm_call to:0x020824a4 module:main
 from:0x02082c34 kind:arm_call to:0x02082bf4 module:main
 from:0x02082c84 kind:arm_call to:0x02082be0 module:main
-from:0x02082ccc kind:load to:0x020a7eec module:main
+from:0x02082ccc kind:link_time_const(ARM9_CTOR_START)
 from:0x02082d10 kind:load to:0x0215bb20 module:main
 from:0x02082d1c kind:load to:0x02082c08 module:main
 from:0x02082d4c kind:load to:0x0207be70 module:main
@@ -17075,7 +17075,7 @@ from:0x020992d8 kind:load to:0x02163aa4 module:overlays(0,3,4,7,12,13,16,18,26,2
 from:0x020992dc kind:load to:0x02163d10 module:overlays(0,3,4,7,12,13,16,29,34,35,42,43,47,52,56,64)
 from:0x020992e0 kind:load to:0x02163da8 module:overlays(0,3,4,7,12,13,16,29,31,34,35,42,43,52,56,64)
 from:0x020992e4 kind:load to:0x02162b08 module:overlays(0,4,12,13,18,27,29,34,37,39,42,47,49,52,55,58,61,71)
-from:0x020992e8 kind:load to:0x02162d9c module:overlays(0,2,4,12,13,18,27,29,34,37,39,42,47,50,52,55,58,61,71)
+from:0x020992e8 kind:load to:0x02162d9c module:overlays(0,2,4,12,13,18,27,29,34,37,39,42,47,52,55,58,61,71)
 from:0x020992ec kind:load to:0x02162e8c module:overlays(0,4,12,13,16,18,27,29,30,34,39,42,47,50,52,55,58,61,71)
 from:0x020992f0 kind:load to:0x0216685c module:overlays(0,1,5,7,9,14,20,42,43,46,48,52,56,62)
 from:0x020992f4 kind:load to:0x021674e8 module:overlays(0,1,5,7,9,20,42,46)
