@@ -42,7 +42,7 @@ void func_ov075_0217e118(s32 space, s32 index) {
     player = func_0204b47c(func_0204a8a4());
     model = data_ov075_021986e8.unk100[index];
     joint = func_02011300(model, 1);
-    func_02032970(0x68, 2, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 2, 0x7f, 0, NULL);
     func_020103f8(model, 0, data_ov075_021986e8.unkA0[1]);
     func_020104a8(model, 0, 0);
     func_0201059c(model, 1);
@@ -92,7 +92,7 @@ void func_ov075_0217e20c(s32 index) {
     data_0214c67c(func_0204b47c(func_0204a8a4()), 1, 15, 1);
     func_02033840(player);
     func_02036828();
-    func_02032970(0x68, 6, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 6, 0x7f, 0, NULL);
     func_020103f8(model, 0, data_ov075_021986e8.unkA0[2]);
     func_020104a8(model, 0, 0);
     func_0201059c(model, 1);

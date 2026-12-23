@@ -746,7 +746,7 @@ from:0x02162190 kind:arm_call to:0x02027128 module:main
 from:0x02162194 kind:arm_call to:0x0201d234 module:main
 from:0x021621a0 kind:load to:0x02162ec0 module:overlay(27)
 from:0x021621a4 kind:load to:0x0214d214 module:main
-from:0x021621a8 kind:load to:0x020a3790 module:main
+from:0x021621a8 kind:load to:0x020a2f90 add:0x800 module:main
 from:0x021621b0 kind:arm_call to:0x0201d284 module:main
 from:0x021621b4 kind:arm_call to:0x02027268 module:main
 from:0x021621d0 kind:arm_call to:0x02021010 module:main

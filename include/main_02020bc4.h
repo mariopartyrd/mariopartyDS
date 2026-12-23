@@ -18,15 +18,13 @@ typedef struct UnkStruct_020c9190 {
     /* 0x4 */ u32 seed;
 } UnkStruct_020c9190; // size 0x8
 
-s32 func_0206b8e4(UnkStruct_0206b8e4 *out);
+s32 RTC_GetTime(UnkStruct_0206b8e4 *out);
 
-void func_02020bc4(void);
-void func_02020c00(u32 seed);
-u32 func_02020c18(void);
-s16 func_02020c28(void);
-s16 func_02020c74(s32 max);
-void func_02020c94(u8 *a, u8 *b);
-void func_02020ca8(u16 *a, u16 *b);
+void frandInit(void);
+void frandSeedSet(u32 seed);
+u32 frandSeedGet(void);
+s16 frand(void);
+s16 frandmod(s32 max);
 
 #ifdef __cplusplus
 }

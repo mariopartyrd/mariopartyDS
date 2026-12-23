@@ -2728,7 +2728,7 @@ from:0x0218b550 kind:arm_call to:0x0203bfa8 module:main
 from:0x0218b564 kind:arm_call to:0x02036828 module:main
 from:0x0218b568 kind:arm_call to:0x0204a8a4 module:main
 from:0x0218b56c kind:arm_call to:0x0204b47c module:main
-from:0x0218b594 kind:load to:0x020a4f90 module:main
+from:0x0218b594 kind:load to:0x020a2f90 add:0x2000 module:main
 from:0x0218b598 kind:load to:0x0214c674 module:main
 from:0x0218b5a0 kind:load to:0x0214c7c5 module:main
 from:0x0218b5a4 kind:load to:0x0214d214 module:main

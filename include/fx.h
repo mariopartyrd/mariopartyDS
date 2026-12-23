@@ -29,10 +29,10 @@ typedef struct VecFx32 {
 
 #define FX_MUL(a, b) ((fx32)(((fx64)(a) * (b) + 0x800LL) >> FX32_SHIFT))
 
-extern s16 data_020a2f90[]; // sine and cosine table
+extern s16 FX_SinCosTable_[]; // sine and cosine table
 
-#define FX_SIN_IDX(idx) (data_020a2f90[((idx) >> 4) * 2])
-#define FX_COS_IDX(idx) (data_020a2f90[((idx) >> 4) * 2 + 1])
+#define FX_SIN_IDX(idx) (FX_SinCosTable_[((idx) >> 4) * 2])
+#define FX_COS_IDX(idx) (FX_SinCosTable_[((idx) >> 4) * 2 + 1])
 
 static inline fx32 FX_RadToDeg(fx32 rad) {
     return FX_RAD_TO_DEG(rad);

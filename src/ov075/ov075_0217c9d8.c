@@ -154,8 +154,8 @@ void func_ov075_0217ccfc(s32 player, s32 index, s8 *results) {
     }
     node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], nodes[index]));
     for (i = 0; i < 10; i++) {
-        rand = func_02020c74(0x1e1e);
-        objs[i] = func_02020fdc(0x40, func_ov075_0217cc88, func_ov075_0217cc74, sizeof(UnkStruct_ov075_0217cc88));
+        rand = frandmod(0x1e1e);
+        objs[i] = omAddObj(0x40, func_ov075_0217cc88, func_ov075_0217cc74, sizeof(UnkStruct_ov075_0217cc88));
         work = objs[i]->unk18;
         work->unk10 = 0;
         if (i != 0) {
@@ -191,7 +191,7 @@ void func_ov075_0217ccfc(s32 player, s32 index, s8 *results) {
         }
         HuPrcSleep(HuPrcCurrentGet(), 1);
     } while (done == 0);
-    func_02032970(0x68, sound, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, sound, 0x7f, 0, NULL);
     func_020103f8(model, 0, data_ov075_021986e8.unkA0[motion]);
     func_020104a8(model, 0, 0);
     func_02010470(model, 0, 0x1000);
@@ -199,7 +199,7 @@ void func_ov075_0217ccfc(s32 player, s32 index, s8 *results) {
     func_0201059c(model, 1);
     HuPrcSleep(HuPrcCurrentGet(), 30);
     for (i = 0; i < 10; i++) {
-        func_02021010(objs[i]);
+        omDelObj(objs[i]);
     }
 }
 
@@ -207,7 +207,7 @@ s32 func_ov075_0217d0ec(s32 player) {
     s16 points[3][2] = {{0x28, 0x4a}, {0x80, 0x4a}, {0xd8, 0x4a}};
     s32 i;
 
-    if (func_0201d34c(player)) {
+    if (HuPadTouchDownChk(player)) {
         for (i = 0; i < 3; i++) {
             if (data_0214c754(player, points[i][0], points[i][1], 0x20)) {
                 return i;
@@ -234,7 +234,7 @@ void func_ov075_0217d1a0(void) {
     player = func_0204b47c(func_0204a8a4());
     func_02033990(player, 0, 15, 1, data_0214c734);
     func_02026cdc();
-    data_ov075_02198564.unk0 = func_02020c74(100);
+    data_ov075_02198564.unk0 = frandmod(100);
     func_0203a424(0, &data_ov075_02198564.unk0, 1);
     if (func_0204b504(player)) {
         func_02033840(player);
@@ -244,7 +244,7 @@ void func_ov075_0217d1a0(void) {
     value = values;
     count = 0;
     do {
-        slot = func_02020c74(100) % 3;
+        slot = frandmod(100) % 3;
         if (data_ov075_02198100[slot] == -1) {
             data_ov075_02198100[slot] = *value++;
             count++;

@@ -65,7 +65,7 @@ void func_ov075_0217d4bc(void) {
 
 s32 func_ov075_0217d550(s32 a, void *model) {
     UnkStruct_ov075_0217de0c *work;
-    UnkStruct_02020fdc *obj = func_02020fdc(0x40, func_ov075_0217de0c, func_ov075_0217ded4, sizeof(UnkStruct_ov075_0217de0c));
+    UnkStruct_02020fdc *obj = omAddObj(0x40, func_ov075_0217de0c, func_ov075_0217ded4, sizeof(UnkStruct_ov075_0217de0c));
 
     work = obj->unk18;
     work->unk00 = 1;
@@ -136,7 +136,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
                 count++;
             }
         } else if (distance >= 0x140) {
-            func_02032970(0x68, 8, 0x7f, diff, NULL);
+            HuAudFXPlay(0x68, 8, 0x7f, diff, NULL);
             func_020103f8(model, diff, data_ov075_021986e8.unkA0[6]);
             func_020104a8(model, diff, diff);
             func_02010498(model, diff, diff);
@@ -147,13 +147,13 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
             distance -= 0x140;
         }
         if (touching == 0) {
-            if (func_0201d418(id)) {
-                x = (s16)func_0201d5d4(id, 0);
-                y = (s16)func_0201d698(id, 0);
+            if (HuPadTouchHoldTimeGet(id)) {
+                x = (s16)HuPadTouchXGet(id, 0);
+                y = (s16)HuPadTouchYGet(id, 0);
                 if (x >= 0x66 && x <= 0x98 && y >= 0x32 && y <= 0x5a) {
                     touching = 1;
                     if (sound == 0) {
-                        func_02032970(0x68, 0x12, 0x7f, 0, &sound);
+                        HuAudFXPlay(0x68, 0x12, 0x7f, 0, &sound);
                         frame = 5;
                         moved = 0;
                     }
@@ -162,17 +162,17 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
                 }
             }
             bone.unk4 = 0;
-        } else if (!func_0201d418(id)) {
+        } else if (!HuPadTouchHoldTimeGet(id)) {
             bone.unk4 = 0;
             touching = 0;
             distance = 0;
             if (sound != 0) {
-                func_02032578(sound, distance);
+                HuAudFXStop(sound, distance);
                 sound = distance;
             }
         } else {
-            x = (s16)func_0201d5d4(id, 0);
-            y = (s16)func_0201d698(id, 0);
+            x = (s16)HuPadTouchXGet(id, 0);
+            y = (s16)HuPadTouchYGet(id, 0);
             if (x < 0x40) {
                 x = 0x40;
             } else if (x > 0xc0) {
@@ -180,7 +180,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
             }
             bone.unk4 = 1;
             bone.unk6 = (x - 0x80) * 0x2400 / 64;
-            if (func_0201d418(id) > 1 && !(lastX == x && lastY == y)) {
+            if (HuPadTouchHoldTimeGet(id) > 1 && !(lastX == x && lastY == y)) {
                 diff = x - lastX;
                 if (diff < 0) {
                     diff = -diff;
@@ -197,7 +197,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
                 if (volume > 0x7f) {
                     volume = 0x7f;
                 }
-                func_02032820(sound, 1, volume);
+                HuAudFXLocalVarSet(sound, 1, volume);
                 frame = 0;
                 moved = frame;
             }
@@ -206,7 +206,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
         }
     }
     if (sound != 0) {
-        func_02032578(sound, 0);
+        HuAudFXStop(sound, 0);
         sound = 0;
     }
     func_0200a808(NULL, NULL);
@@ -243,7 +243,7 @@ void func_ov075_0217dba4(s32 space, s32 index) {
     s16 coins;
 
     func_02026cdc();
-    data_ov075_02198568.unk0 = func_02020c74(100);
+    data_ov075_02198568.unk0 = frandmod(100);
     func_0203a424(0, &data_ov075_02198568.unk0, 1);
     func_02033990(player, 0, 15, 1, data_0214c734);
     func_02033840(player);
@@ -256,7 +256,7 @@ void func_ov075_0217dba4(s32 space, s32 index) {
     node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], data_ov075_02198104[index]));
     VEC_Set(&pos, node->unk24.x, node->unk24.y + 0xa000, node->unk24.z);
     data_0214c674(&pos, -0x19000, 0, 0xfa000, 60);
-    func_02032970(0x68, 0x11, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 0x11, 0x7f, 0, NULL);
     func_020103f8(model, 0, data->unkA0[7]);
     func_02010470(model, 0, 0x1000);
     func_020104a8(model, 0, 0);
@@ -300,7 +300,7 @@ void func_ov075_0217de0c(UnkStruct_02020fdc *obj) {
         }
         break;
     case 3:
-        func_02021010(obj);
+        omDelObj(obj);
         break;
     }
 }

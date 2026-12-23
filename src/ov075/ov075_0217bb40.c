@@ -20,14 +20,14 @@ void func_ov075_0217bb40(void) {
     func_02010538(data_ov075_021986e8.unk74[10], 0);
     func_0201059c(data_ov075_021986e8.unk74[9], 0);
     func_0201059c(data_ov075_021986e8.unk74[10], 0);
-    data_ov075_021986e8.unk118 = func_02020fdc(0x40, func_ov075_0217c220, func_ov075_0217c2d0, sizeof(UnkStruct_ov075_0217bd10));
-    func_02018228(data_ov075_021986e8.unk118->unk18, sizeof(UnkStruct_ov075_0217bd10));
+    data_ov075_021986e8.unk118 = omAddObj(0x40, func_ov075_0217c220, func_ov075_0217c2d0, sizeof(UnkStruct_ov075_0217bd10));
+    HuMemClear(data_ov075_021986e8.unk118->unk18, sizeof(UnkStruct_ov075_0217bd10));
     data_ov075_021986e8.unk120 = 0;
 }
 
 void func_ov075_0217bc78(void) {
     if (data_ov075_021986e8.unk118 != NULL) {
-        func_02021010(data_ov075_021986e8.unk118);
+        omDelObj(data_ov075_021986e8.unk118);
     }
 }
 
@@ -69,9 +69,9 @@ void func_ov075_0217bd10(UnkStruct_ov075_0217bd10 *work) {
     switch (work->unk05) {
     case 0:
         func_ov075_0217c15c(13, 0);
-        func_02032970(0x68, 9, 0x7f, 0, NULL);
+        HuAudFXPlay(0x68, 9, 0x7f, 0, NULL);
         node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], 15));
-        angle = FX_RAD_TO_DEG(func_0205ea6c(work->unk20.x - node->unk24.x, work->unk20.z - node->unk24.z));
+        angle = FX_RAD_TO_DEG(FX_Atan2(work->unk20.x - node->unk24.x, work->unk20.z - node->unk24.z));
         if (angle > 180 * FX32_ONE) {
             angle -= 360 * FX32_ONE;
         }
@@ -95,34 +95,34 @@ void func_ov075_0217bd10(UnkStruct_ov075_0217bd10 *work) {
         func_020133f0(data->unk74[8]);
         node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[8], 2));
         VEC_Set(&work->unk2C, node->unk24.x, node->unk24.y, node->unk24.z);
-        func_0205e28c(&work->unk20, &work->unk2C, &work->unk38);
+        VEC_Subtract(&work->unk20, &work->unk2C, &work->unk38);
         if (data->unk124 == 0) {
-            func_0205e658(0x59a, &work->unk38, &work->unk2C, &work->unk2C);
-            func_02032970(0x68, 13, 0x7f, 0, NULL);
+            VEC_MultAdd(0x59a, &work->unk38, &work->unk2C, &work->unk2C);
+            HuAudFXPlay(0x68, 13, 0x7f, 0, NULL);
             func_02036390(&work->unk2C, 0xa000);
             work->unk07 = func_020363dc(work->unk06);
             work->unk00 = 90;
             work->unk05 = 4;
             break;
         }
-        func_02032970(0x68, 10, 0x7f, 0, NULL);
+        HuAudFXPlay(0x68, 10, 0x7f, 0, NULL);
         func_02012d50(data->unk74[9], work->unk2C.x, work->unk2C.y, work->unk2C.z);
         func_02012db8(data->unk74[9], 0x4000, 0x4000, 0x4000);
         func_020104a8(data->unk74[9], 0, 1);
         func_0201059c(data->unk74[9], 1);
         func_02010538(data->unk74[9], 1);
         func_02010488(data->unk74[9], 0, 0);
-        func_0205e658(0xe1, &work->unk38, &zero, &work->unk38);
+        VEC_MultAdd(0xe1, &work->unk38, &zero, &work->unk38);
         work->unk05 = 3;
         work->unk00 = 0;
         break;
     case 3:
-        func_0205e258(&work->unk38, &work->unk2C, &work->unk2C);
+        VEC_Add(&work->unk38, &work->unk2C, &work->unk2C);
         func_02012d50(data->unk74[9], work->unk2C.x, work->unk2C.y, work->unk2C.z);
         if (work->unk2C.y >= work->unk20.y) {
             break;
         }
-        func_02032970(0x68, 11, 0x7f, 0, NULL);
+        HuAudFXPlay(0x68, 11, 0x7f, 0, NULL);
         func_0201059c(data->unk74[9], 0);
         func_02010538(data->unk74[9], 0);
         func_02012d50(data->unk74[10], work->unk20.x, work->unk20.y, work->unk20.z);
@@ -262,7 +262,7 @@ void func_ov075_0217c480(s32 space) {
         func_0204be4c(i);
     }
     func_02026cdc();
-    data_ov075_02198560.unk0 = func_02020c74(100);
+    data_ov075_02198560.unk0 = frandmod(100);
     func_0203a424(0, &data_ov075_02198560.unk0, 1);
     switch (func_02048a24(player)) {
     case 0:
@@ -286,12 +286,12 @@ void func_ov075_0217c480(s32 space) {
     node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], 15));
     VEC_Set(&nodePos, node->unk24.x, node->unk24.y, node->unk24.z);
     func_02033ce0(player, 0, &playerPos);
-    func_0205e28c(&nodePos, &playerPos, &diff);
-    angle = FX_RAD_TO_DEG(func_0205ea6c(diff.x, diff.z));
+    VEC_Subtract(&nodePos, &playerPos, &diff);
+    angle = FX_RAD_TO_DEG(FX_Atan2(diff.x, diff.z));
     func_02033990(player, angle, 15, 1, data_0214c734);
     func_02033840(player);
     func_0203a774(player);
-    func_02032970(0x68, 12, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 12, 0x7f, 0, NULL);
     func_0203a944(11);
     func_0203a8a8(0x70002, 0);
     func_0203a8b8();
@@ -324,7 +324,7 @@ void func_ov075_0217c480(s32 space) {
             data_0214c778(player);
         }
         func_0203a774(player);
-        func_02032970(0x68, 12, 0x7f, 0, NULL);
+        HuAudFXPlay(0x68, 12, 0x7f, 0, NULL);
         func_0203a944(11);
         func_0203a8a8(0x70003, 0);
         func_0203a8b8();
@@ -336,7 +336,7 @@ void func_ov075_0217c480(s32 space) {
         motion = 9;
     } else {
         func_0203a774(player);
-        func_02032970(0x68, 19, 0x7f, 0, NULL);
+        HuAudFXPlay(0x68, 19, 0x7f, 0, NULL);
         func_0203a944(11);
         func_0203a8a8(0x70004, 0);
         func_ov075_0217c15c(15, 1);

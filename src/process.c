@@ -2,11 +2,11 @@
 
 static ProcessWork prcWork = {0};
 
-void func_02065558(u32 value, void *dst, u32 size); // MIi_CpuClear32
+void MIi_CpuClear32(u32 value, void *dst, u32 size); // MIi_CpuClear32
 u32 OS_GetArenaHi(s32 id);
 u32 OS_GetArenaLo(s32 id);
-void *malloc(u32 size, s32 heap);
-void free(void *ptr);
+void *HuMemAlloc(u32 size, s32 heap);
+void HuMemFree(void *ptr);
 
 static Process *AllocProcess(void);
 static void LinkProcess(Process *process);
@@ -27,7 +27,7 @@ asm s32 HuLongJmp(JmpBuf *jump, s32 unused, s32 value) {
 }
 
 void HuPrcSysInit(void) {
-    func_02065558(0, &prcWork, sizeof(ProcessWork));
+    MIi_CpuClear32(0, &prcWork, sizeof(ProcessWork));
     prcWork.pool[0].active = 1;
     prcWork.pool[0].priority = 1;
     prcWork.pool[0].sleepTime = PROCESS_SLEEP_FOREVER;
@@ -147,7 +147,7 @@ Process *HuPrcCreate(u8 priority, ProcessFunc func, void *stack, u32 stackSize) 
     Process *process = AllocProcess();
 
     if (process != NULL) {
-        func_02065558(0, process, sizeof(Process));
+        MIi_CpuClear32(0, process, sizeof(Process));
         process->active = 1;
         process->priority = priority;
         process->func = func;
@@ -187,7 +187,7 @@ void HuPrcKill(Process *process) {
     if ((u32)process->stack >= arenaLo) {
         arenaHi = OS_GetArenaHi(0);
         if ((u32)process->stack < arenaHi) {
-            free(process->stack);
+            HuMemFree(process->stack);
         }
     }
     process->active = 0;
@@ -234,7 +234,7 @@ void *HuPrcUserDataAlloc(Process *process, u16 size) {
     void *data = NULL;
 
     if (process != NULL && process->userData == NULL) {
-        data = malloc(size, 2);
+        data = HuMemAlloc(size, 2);
         process->userData = data;
         process->userDataSize = size;
     }
@@ -244,7 +244,7 @@ void *HuPrcUserDataAlloc(Process *process, u16 size) {
 void HuPrcUserDataFree(Process *process) {
     if (process != NULL) {
         if (process->userData != NULL && process->userDataSize != 0) {
-            free(process->userData);
+            HuMemFree(process->userData);
         }
         process->userData = NULL;
         process->userDataSize = 0;

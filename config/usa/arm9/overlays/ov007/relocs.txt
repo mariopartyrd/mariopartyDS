@@ -278,7 +278,7 @@ from:0x0215dcd0 kind:arm_call to:0x0215dc50 module:overlay(7)
 from:0x0215dd08 kind:arm_call to:0x020142c8 module:main
 from:0x0215dd14 kind:load to:0x02163550 module:overlay(7)
 from:0x0215dd44 kind:arm_call to:0x020144b8 module:main
-from:0x0215dd50 kind:load to:0x020a3390 module:main
+from:0x0215dd50 kind:load to:0x020a2f90 add:0x400 module:main
 from:0x0215dde4 kind:arm_call to:0x0215bb70 module:overlay(7)
 from:0x0215ddf8 kind:arm_call to:0x0204b458 module:main
 from:0x0215de08 kind:arm_call to:0x0204b160 module:main

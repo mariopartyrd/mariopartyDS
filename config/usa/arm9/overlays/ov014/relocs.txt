@@ -694,13 +694,13 @@ from:0x0216349c kind:arm_call to:0x0205d78c module:main
 from:0x021634f8 kind:arm_call to:0x0205d78c module:main
 from:0x02163514 kind:arm_call to:0x0205d78c module:main
 from:0x02163550 kind:load to:0x02166d40 module:overlay(14)
-from:0x02163554 kind:load to:0x020a3690 module:main
+from:0x02163554 kind:load to:0x020a2f90 add:0x700 module:main
 from:0x02163558 kind:load to:0x020a2790 module:main
 from:0x0216355c kind:load to:0x0216680c module:overlay(14)
 from:0x02163560 kind:load to:0x02166814 module:overlay(14)
 from:0x02163564 kind:load to:0x02166810 module:overlay(14)
-from:0x0216356c kind:load to:0x020a4e90 module:main
-from:0x02163570 kind:load to:0x020a6790 module:main
+from:0x0216356c kind:load to:0x020a2f90 add:0x1f00 module:main
+from:0x02163570 kind:load to:0x020a2f90 add:0x3800 module:main
 from:0x02163638 kind:arm_call to:0x02010538 module:main
 from:0x02163658 kind:arm_call to:0x0201059c module:main
 from:0x0216366c kind:arm_call to:0x02010538 module:main

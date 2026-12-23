@@ -85,17 +85,17 @@ void func_02012d50(void *model, fx32 x, fx32 y, fx32 z);
 void func_02012d84(void *model, s32 x, s32 y, s32 z);
 void func_02012db8(void *model, fx32 x, fx32 y, fx32 z);
 void func_020133f0(void *model);
-UnkStruct_02020fdc *func_02020fdc(s32 priority, void (*func)(UnkStruct_02020fdc *), void (*dtor)(UnkStruct_02020fdc *), s32 size);
-void func_02021010(UnkStruct_02020fdc *obj);
-void func_02018228(void *ptr, s32 size);       // clears memory
-void func_02032970(s32 a, u16 b, s32 c, s32 d, s16 *handle);
+UnkStruct_02020fdc *omAddObj(s32 priority, void (*func)(UnkStruct_02020fdc *), void (*dtor)(UnkStruct_02020fdc *), s32 size);
+void omDelObj(UnkStruct_02020fdc *obj);
+void HuMemClear(void *ptr, s32 size);       // clears memory
+void HuAudFXPlay(s32 a, u16 b, s32 c, s32 d, s16 *handle);
 void func_02036314(s32 a, s32 b);
 void func_02036390(VecFx32 *pos, fx32 a);
 s8 func_020363dc(s8 a);
-void func_0205e258(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);              // VEC_Add
-void func_0205e28c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);              // VEC_Subtract
-void func_0205e658(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);  // VEC_MultAdd
-fx32 func_0205ea6c(fx32 y, fx32 x);                                                 // FX_Atan2
+void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);              // VEC_Add
+void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);              // VEC_Subtract
+void VEC_MultAdd(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);  // VEC_MultAdd
+fx32 FX_Atan2(fx32 y, fx32 x);                                                 // FX_Atan2
 
 extern s8 data_020aa61c;
 extern s32 data_0214c734;
@@ -127,7 +127,7 @@ void func_02010398(void *model);
 void func_02010470(void *model, s32 a, s32 b);
 void func_02010498(void *model, s32 a, s32 b);
 void *func_02010db8(void *model, s32 a);
-s32 func_0201d34c(s8 player);
+s32 HuPadTouchDownChk(s8 player);
 s32 func_0204b504(s32 player);
 s32 func_0204b558(s32 player);
 void func_02049fcc(s32 a);
@@ -150,13 +150,13 @@ void func_02006694(s32 a, s32 b, s32 c);
 void func_02006478(void);
 s32 func_020068a0(void);
 void func_0200a808(void (*func)(void *), void *arg);
-u32 func_0201d418(s8 player);
-s32 func_0201d5d4(s8 player, s32 a);
-s32 func_0201d698(s8 player, s32 a);
+u32 HuPadTouchHoldTimeGet(s8 player);
+s32 HuPadTouchXGet(s8 player, s32 a);
+s32 HuPadTouchYGet(s8 player, s32 a);
 s32 func_020104c8(void *model, s32 a);
 fx32 func_02010508(void *model, s32 a);
-void func_02032578(s16 handle, s32 a);
-void func_02032820(s16 handle, s32 a, s8 volume);
+void HuAudFXStop(s16 handle, s32 a);
+void HuAudFXLocalVarSet(s16 handle, s32 a, s8 volume);
 
 s32 func_0204a8a4(void);
 s32 func_0204b47c(s32 a);
@@ -164,7 +164,7 @@ s8 func_0204be4c(s32 a);
 s16 func_0204bec0(s32 player);
 void func_0204befc(s32 player, s32 a);
 void func_02026cdc(void);
-s16 func_02020c74(s32 max);
+s16 frandmod(s32 max);
 void func_0203a424(s32 a, void *values, s32 type);
 s32 func_02048a24(s32 player);
 void func_02033840(s32 player);

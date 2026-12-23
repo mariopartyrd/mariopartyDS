@@ -590,7 +590,7 @@ from:0x02160704 kind:arm_call to:0x02164adc module:overlay(11)
 from:0x0216078c kind:arm_call to:0x020116b4 module:main
 from:0x02160798 kind:load to:0x02164c00 module:overlay(11)
 from:0x021607a0 kind:load to:0x020a2f90 module:main
-from:0x021607a4 kind:load to:0x020a3190 module:main
+from:0x021607a4 kind:load to:0x020a2f90 add:0x200 module:main
 from:0x021607e8 kind:arm_call to:0x02010488 module:main
 from:0x0216083c kind:arm_call to:0x02011300 module:main
 from:0x02160840 kind:arm_call to:0x02012e14 module:main

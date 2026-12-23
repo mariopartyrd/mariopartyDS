@@ -172,7 +172,7 @@ from:0x0215d0ec kind:arm_call to:0x02169200 module:overlay(73)
 from:0x0215d0fc kind:arm_call to:0x02169350 module:overlay(73)
 from:0x0215d124 kind:arm_call to:0x0215bca8 module:overlay(73)
 from:0x0215d13c kind:load to:0x0216dd84 module:overlay(73)
-from:0x0215d140 kind:load to:0x020a6790 module:main
+from:0x0215d140 kind:load to:0x020a2f90 add:0x3800 module:main
 from:0x0215d144 kind:load to:0x0216ddc0 module:overlay(73)
 from:0x0215d14c kind:load to:0x0216ddfc module:overlay(73)
 from:0x0215d16c kind:arm_call to:0x0215bcb8 module:overlay(73)

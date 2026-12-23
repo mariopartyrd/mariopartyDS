@@ -202,12 +202,12 @@ from:0x0215ccc8 kind:arm_call_thumb to:0x0205d0b4 module:main
 from:0x0215cd18 kind:arm_call_thumb to:0x0205d0d4 module:main
 from:0x0215cd28 kind:arm_call to:0x0205d4b8 module:main
 from:0x0215cd38 kind:arm_call to:0x02012e58 module:main
-from:0x0215cd44 kind:load to:0x020a6b90 module:main
+from:0x0215cd44 kind:load to:0x020a2f90 add:0x3c00 module:main
 from:0x0215cd4c kind:load to:0x020a2f90 module:main
 from:0x0215cd64 kind:arm_call to:0x02012f18 module:main
 from:0x0215cd74 kind:arm_call to:0x0205e080 module:main
 from:0x0215cda0 kind:arm_call to:0x02012e58 module:main
-from:0x0215cdac kind:load to:0x020a6b90 module:main
+from:0x0215cdac kind:load to:0x020a2f90 add:0x3c00 module:main
 from:0x0215cdd4 kind:arm_call_thumb to:0x0205d0b4 module:main
 from:0x0215cde4 kind:arm_call_thumb to:0x0205d0d4 module:main
 from:0x0215cdf4 kind:arm_call to:0x0205d4b8 module:main
