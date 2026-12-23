@@ -297,7 +297,7 @@ from:0x0215d420 kind:arm_call_thumb to:0x0205d0d4 module:main
 from:0x0215d430 kind:arm_call to:0x0205d4b8 module:main
 from:0x0215d440 kind:arm_call to:0x02012e58 module:main
 from:0x0215d450 kind:load to:0x02160cc0 module:overlay(54)
-from:0x0215d454 kind:load to:0x020a3f90 module:main
+from:0x0215d454 kind:load to:0x020a2f90 add:0x1000 module:main
 from:0x0215d468 kind:arm_call to:0x02032f0c module:main
 from:0x0215d474 kind:arm_call to:0x02035994 module:main
 from:0x0215d488 kind:arm_call to:0x02011300 module:main

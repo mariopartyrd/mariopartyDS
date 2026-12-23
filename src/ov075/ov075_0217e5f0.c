@@ -36,7 +36,7 @@ void func_ov075_0217e718(s32 space, s32 index) {
 
     func_020103f8(model, 0, data_ov075_021986e8.unkA0[3]);
     func_0201059c(model, 1);
-    func_02032970(0x68, 2, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 2, 0x7f, 0, NULL);
 }
 
 void func_ov075_0217e770(s32 space, s32 index) {
@@ -67,12 +67,12 @@ void func_ov075_0217e770(s32 space, s32 index) {
         func_020332b0(players[i], 0x19, 0, 5);
     }
     func_02033810(players[count - 1]);
-    func_02032970(0x68, 3, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 3, 0x7f, 0, NULL);
     func_02010408(model, 0);
     func_020103f8(model, 0, data_ov075_021986e8.unkA0[4]);
     func_02010458(model, 0, 0x44);
     func_0201059c(model, 1);
-    func_02032970(0x68, 4, 0x7f, 0, NULL);
+    HuAudFXPlay(0x68, 4, 0x7f, 0, NULL);
     for (t = 0x5000; t >= 0; t -= 0x1000) {
         if (started == 0 && t < 0x2800) {
             for (i = 0; i < count; i++) {

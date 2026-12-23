@@ -11,5 +11,5 @@ src/process.c:
 
 src/main_02020bc4.c:
     complete
-    .text start:0x02020bc4 end:0x02020cbc
+    .text start:0x02020bc4 end:0x02020c94
     .bss start:0x020c9190 end:0x020c9198

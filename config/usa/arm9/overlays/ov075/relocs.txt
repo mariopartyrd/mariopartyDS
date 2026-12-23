@@ -2101,7 +2101,7 @@ from:0x0218797c kind:arm_call to:0x0203bfa8 module:main
 from:0x02187990 kind:arm_call to:0x02036828 module:main
 from:0x02187994 kind:arm_call to:0x0204a8a4 module:main
 from:0x02187998 kind:arm_call to:0x0204b47c module:main
-from:0x021879c0 kind:load to:0x020a4f90 module:main
+from:0x021879c0 kind:load to:0x020a2f90 add:0x2000 module:main
 from:0x021879c4 kind:load to:0x0214c674 module:main
 from:0x021879cc kind:load to:0x0214c7c5 module:main
 from:0x021879d0 kind:load to:0x0214d214 module:main

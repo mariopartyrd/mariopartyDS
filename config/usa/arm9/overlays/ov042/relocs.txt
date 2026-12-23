@@ -643,7 +643,7 @@ from:0x02160ff0 kind:load to:0x02167490 module:overlay(42)
 from:0x02160ff4 kind:load to:0x021674c0 module:overlay(42)
 from:0x02160ff8 kind:load to:0x021674f0 module:overlay(42)
 from:0x02160ffc kind:load to:0x021673f4 module:overlay(42)
-from:0x02161000 kind:load to:0x020a3090 module:main
+from:0x02161000 kind:load to:0x020a2f90 add:0x100 module:main
 from:0x02161060 kind:arm_call to:0x02012d50 module:main
 from:0x021610b0 kind:arm_call to:0x02012d50 module:main
 from:0x021610b8 kind:load to:0x02167320 module:overlay(42)

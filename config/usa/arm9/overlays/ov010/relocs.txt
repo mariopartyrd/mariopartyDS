@@ -707,7 +707,7 @@ from:0x02160544 kind:arm_call to:0x02008c8c module:main
 from:0x0216054c kind:load to:0x02160a1c module:overlay(10)
 from:0x02160550 kind:load to:0x02160a04 module:overlay(10)
 from:0x02160554 kind:load to:0x02160ba0 module:overlay(10)
-from:0x02160558 kind:load to:0x020a3590 module:main
+from:0x02160558 kind:load to:0x020a2f90 add:0x600 module:main
 from:0x02160560 kind:arm_call to:0x0215c47c module:overlay(10)
 from:0x0216056c kind:arm_call to:0x02018134 module:main
 from:0x02160588 kind:arm_call to:0x0204c198 module:main

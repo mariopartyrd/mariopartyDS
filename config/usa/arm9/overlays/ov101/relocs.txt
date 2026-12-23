@@ -339,7 +339,7 @@ from:0x0217e63c kind:arm_call to:0x0200bb78 module:main
 from:0x0217e650 kind:arm_call to:0x0202029c module:main
 from:0x0217e660 kind:arm_call to:0x02020360 module:main
 from:0x0217e690 kind:arm_call to:0x02014518 module:main
-from:0x0217e6a0 kind:load to:0x020a3190 module:main
+from:0x0217e6a0 kind:load to:0x020a2f90 add:0x200 module:main
 from:0x0217e6b4 kind:arm_call to:0x0201eb44 module:main
 from:0x0217e6bc kind:arm_call to:0x0201e770 module:main
 from:0x0217e6c0 kind:arm_call to:0x0201e6b8 module:main

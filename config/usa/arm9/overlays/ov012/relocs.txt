@@ -586,7 +586,7 @@ from:0x02160240 kind:load to:0x02162b3c module:overlay(12)
 from:0x02160244 kind:load to:0x021628e8 module:overlay(12)
 from:0x02160248 kind:load to:0x02162840 module:overlay(12)
 from:0x0216024c kind:load to:0x02162870 module:overlay(12)
-from:0x02160250 kind:load to:0x020a4f90 module:main
+from:0x02160250 kind:load to:0x020a2f90 add:0x2000 module:main
 from:0x02160254 kind:load to:0x02164b40 module:overlay(12)
 from:0x02160258 kind:load to:0x02164c08 module:overlay(12)
 from:0x02160270 kind:arm_call to:0x0215e87c module:overlay(12)

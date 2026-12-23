@@ -1810,7 +1810,7 @@ from:0x021858f8 kind:arm_call to:0x0203bfa8 module:main
 from:0x0218590c kind:arm_call to:0x02036828 module:main
 from:0x02185910 kind:arm_call to:0x0204a8a4 module:main
 from:0x02185914 kind:arm_call to:0x0204b47c module:main
-from:0x0218593c kind:load to:0x020a4f90 module:main
+from:0x0218593c kind:load to:0x020a2f90 add:0x2000 module:main
 from:0x02185940 kind:load to:0x0214c674 module:main
 from:0x02185948 kind:load to:0x0214c7c5 module:main
 from:0x0218594c kind:load to:0x0214d214 module:main

@@ -1234,7 +1234,7 @@ from:0x021643d4 kind:arm_call to:0x020142c8 module:main
 from:0x021643e4 kind:load to:0x02167644 module:overlay(5)
 from:0x021643f4 kind:arm_call to:0x02014958 module:main
 from:0x0216441c kind:arm_call to:0x020144b8 module:main
-from:0x02164428 kind:load to:0x020a3390 module:main
+from:0x02164428 kind:load to:0x020a2f90 add:0x400 module:main
 from:0x02164438 kind:arm_call to:0x021643e8 module:overlay(5)
 from:0x0216446c kind:arm_call to:0x0216439c module:overlay(5)
 from:0x02164474 kind:load to:0x021676c0 module:overlay(5)
