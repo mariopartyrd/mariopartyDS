@@ -7,19 +7,19 @@ typedef struct UnkStruct_ov075_02198560 {
 UnkStruct_ov075_02198560 data_ov075_02198560 = {0};
 
 void func_ov075_0217bb40(void) {
-    UnkStruct_02012e14 *node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], 15));
+    UnkStruct_02012e14 *node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(data_ov075_021986e8.unk74[0], 15));
 
-    func_020103a4(data_ov075_021986e8.unk74[8], 2, 1, 1, 1);
-    func_02010408(data_ov075_021986e8.unk74[8], 0);
-    func_020103f8(data_ov075_021986e8.unk74[8], 0, data_ov075_021986e8.unkA0[15]);
-    func_020104a8(data_ov075_021986e8.unk74[8], 0, 1);
-    func_0201059c(data_ov075_021986e8.unk74[8], 1);
-    func_02012d50(data_ov075_021986e8.unk74[8], node->unk24.x, node->unk24.y, node->unk24.z);
-    func_02010658(data_ov075_021986e8.unk74[8], 1, 1);
-    func_02010538(data_ov075_021986e8.unk74[9], 0);
-    func_02010538(data_ov075_021986e8.unk74[10], 0);
-    func_0201059c(data_ov075_021986e8.unk74[9], 0);
-    func_0201059c(data_ov075_021986e8.unk74[10], 0);
+    Hu3DModelMotPlayerCreate(data_ov075_021986e8.unk74[8], 2, 1, 1, 1);
+    Hu3DMotionSlotSet(data_ov075_021986e8.unk74[8], 0);
+    Hu3DMotionSet(data_ov075_021986e8.unk74[8], 0, data_ov075_021986e8.unkA0[15]);
+    Hu3DMotionLoopSet(data_ov075_021986e8.unk74[8], 0, 1);
+    Hu3DMotionPlaySet(data_ov075_021986e8.unk74[8], 1);
+    Hu3DObjPosSet(data_ov075_021986e8.unk74[8], node->unk24.x, node->unk24.y, node->unk24.z);
+    Hu3DModelCullOffSet(data_ov075_021986e8.unk74[8], 1, 1);
+    Hu3DModelDispSet(data_ov075_021986e8.unk74[9], 0);
+    Hu3DModelDispSet(data_ov075_021986e8.unk74[10], 0);
+    Hu3DMotionPlaySet(data_ov075_021986e8.unk74[9], 0);
+    Hu3DMotionPlaySet(data_ov075_021986e8.unk74[10], 0);
     data_ov075_021986e8.unk118 = omAddObj(0x40, func_ov075_0217c220, func_ov075_0217c2d0, sizeof(UnkStruct_ov075_0217bd10));
     HuMemClear(data_ov075_021986e8.unk118->unk18, sizeof(UnkStruct_ov075_0217bd10));
     data_ov075_021986e8.unk120 = 0;
@@ -70,7 +70,7 @@ void func_ov075_0217bd10(UnkStruct_ov075_0217bd10 *work) {
     case 0:
         func_ov075_0217c15c(13, 0);
         HuAudFXPlay(0x68, 9, 0x7f, 0, NULL);
-        node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], 15));
+        node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(data_ov075_021986e8.unk74[0], 15));
         angle = FX_RAD_TO_DEG(FX_Atan2(work->unk20.x - node->unk24.x, work->unk20.z - node->unk24.z));
         if (angle > 180 * FX32_ONE) {
             angle -= 360 * FX32_ONE;
@@ -86,14 +86,14 @@ void func_ov075_0217bd10(UnkStruct_ov075_0217bd10 *work) {
             work->unk00 = 0;
         }
         work->unk1C += work->unk18;
-        func_02012d84(data_ov075_021986e8.unk74[8], 0, FX_DEG_TO_IDX(work->unk1C), 0);
+        Hu3DObjRotSet(data_ov075_021986e8.unk74[8], 0, FX_DEG_TO_IDX(work->unk1C), 0);
         break;
     case 2:
         if (work->unk00++ < 0x91) {
             break;
         }
-        func_020133f0(data->unk74[8]);
-        node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[8], 2));
+        Hu3DObjFlush(data->unk74[8]);
+        node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(data_ov075_021986e8.unk74[8], 2));
         VEC_Set(&work->unk2C, node->unk24.x, node->unk24.y, node->unk24.z);
         VEC_Subtract(&work->unk20, &work->unk2C, &work->unk38);
         if (data->unk124 == 0) {
@@ -106,41 +106,41 @@ void func_ov075_0217bd10(UnkStruct_ov075_0217bd10 *work) {
             break;
         }
         HuAudFXPlay(0x68, 10, 0x7f, 0, NULL);
-        func_02012d50(data->unk74[9], work->unk2C.x, work->unk2C.y, work->unk2C.z);
-        func_02012db8(data->unk74[9], 0x4000, 0x4000, 0x4000);
-        func_020104a8(data->unk74[9], 0, 1);
-        func_0201059c(data->unk74[9], 1);
-        func_02010538(data->unk74[9], 1);
-        func_02010488(data->unk74[9], 0, 0);
+        Hu3DObjPosSet(data->unk74[9], work->unk2C.x, work->unk2C.y, work->unk2C.z);
+        Hu3DObjScaleSet(data->unk74[9], 0x4000, 0x4000, 0x4000);
+        Hu3DMotionLoopSet(data->unk74[9], 0, 1);
+        Hu3DMotionPlaySet(data->unk74[9], 1);
+        Hu3DModelDispSet(data->unk74[9], 1);
+        Hu3DMotionTimeSecsSet(data->unk74[9], 0, 0);
         VEC_MultAdd(0xe1, &work->unk38, &zero, &work->unk38);
         work->unk05 = 3;
         work->unk00 = 0;
         break;
     case 3:
         VEC_Add(&work->unk38, &work->unk2C, &work->unk2C);
-        func_02012d50(data->unk74[9], work->unk2C.x, work->unk2C.y, work->unk2C.z);
+        Hu3DObjPosSet(data->unk74[9], work->unk2C.x, work->unk2C.y, work->unk2C.z);
         if (work->unk2C.y >= work->unk20.y) {
             break;
         }
         HuAudFXPlay(0x68, 11, 0x7f, 0, NULL);
-        func_0201059c(data->unk74[9], 0);
-        func_02010538(data->unk74[9], 0);
-        func_02012d50(data->unk74[10], work->unk20.x, work->unk20.y, work->unk20.z);
-        func_02012db8(data->unk74[10], 0x2800, 0x2800, 0x2800);
-        func_020104a8(data->unk74[10], 0, 0);
-        func_0201059c(data->unk74[10], 1);
-        func_02010538(data->unk74[10], 1);
-        func_02010488(data->unk74[10], 0, 0);
+        Hu3DMotionPlaySet(data->unk74[9], 0);
+        Hu3DModelDispSet(data->unk74[9], 0);
+        Hu3DObjPosSet(data->unk74[10], work->unk20.x, work->unk20.y, work->unk20.z);
+        Hu3DObjScaleSet(data->unk74[10], 0x2800, 0x2800, 0x2800);
+        Hu3DMotionLoopSet(data->unk74[10], 0, 0);
+        Hu3DMotionPlaySet(data->unk74[10], 1);
+        Hu3DModelDispSet(data->unk74[10], 1);
+        Hu3DMotionTimeSecsSet(data->unk74[10], 0, 0);
         func_ov075_0217c15c(15, 1);
         work->unk05 = 5;
         work->unk08 = 1;
         break;
     case 5:
-        if (func_020104d8(data->unk74[10], 0) == 0) {
+        if (Hu3DMotionEndCheck(data->unk74[10], 0) == 0) {
             break;
         }
-        func_0201059c(data->unk74[10], 0);
-        func_02010538(data->unk74[10], 0);
+        Hu3DMotionPlaySet(data->unk74[10], 0);
+        Hu3DModelDispSet(data->unk74[10], 0);
         func_ov075_0217bc98(0);
         data_ov075_021986e8.unk120 = 0;
         break;
@@ -163,12 +163,12 @@ void func_ov075_0217c15c(s32 index, s32 a) {
     cur = work->unk0C;
     next = cur ^ 1;
 
-    func_020103f8(data_ov075_021986e8.unk74[8], next, data_ov075_021986e8.unkA0[index]);
-    func_02010438(data_ov075_021986e8.unk74[8], cur, 0x1000);
-    func_02010438(data_ov075_021986e8.unk74[8], next, 0);
-    func_020104a8(data_ov075_021986e8.unk74[8], next, a);
-    func_02010428(data_ov075_021986e8.unk74[8], 1);
-    func_0201059c(data_ov075_021986e8.unk74[8], 1);
+    Hu3DMotionSet(data_ov075_021986e8.unk74[8], next, data_ov075_021986e8.unkA0[index]);
+    Hu3DMotionWeightSet(data_ov075_021986e8.unk74[8], cur, 0x1000);
+    Hu3DMotionWeightSet(data_ov075_021986e8.unk74[8], next, 0);
+    Hu3DMotionLoopSet(data_ov075_021986e8.unk74[8], next, a);
+    Hu3DMotionBlendSet(data_ov075_021986e8.unk74[8], 1);
+    Hu3DMotionPlaySet(data_ov075_021986e8.unk74[8], 1);
     work->unk10 = 1;
     work->unk14 = 0;
 }
@@ -197,8 +197,8 @@ void func_ov075_0217c220(UnkStruct_02020fdc *obj) {
         work->unk14 = 0x1000;
         work->unk10 = 0;
     }
-    func_02010438(data_ov075_021986e8.unk74[8], work->unk0C, 0x1000 - work->unk14);
-    func_02010438(data_ov075_021986e8.unk74[8], work->unk0C ^ 1, work->unk14);
+    Hu3DMotionWeightSet(data_ov075_021986e8.unk74[8], work->unk0C, 0x1000 - work->unk14);
+    Hu3DMotionWeightSet(data_ov075_021986e8.unk74[8], work->unk0C ^ 1, work->unk14);
     if (work->unk10 == 0) {
         work->unk0C ^= 1;
     }
@@ -232,12 +232,12 @@ void func_ov075_0217c3ec(void) {
     work->unk14 = 0;
     work->unk10 = 0;
     work->unk08 = 0;
-    func_02010408(data_ov075_021986e8.unk74[8], 0);
-    func_020103f8(data_ov075_021986e8.unk74[8], 0, data_ov075_021986e8.unkA0[15]);
-    func_020104a8(data_ov075_021986e8.unk74[8], 0, 1);
-    func_0201059c(data_ov075_021986e8.unk74[8], 1);
-    func_02010428(data_ov075_021986e8.unk74[8], 0);
-    func_02012d84(data_ov075_021986e8.unk74[8], 0, 0, 0);
+    Hu3DMotionSlotSet(data_ov075_021986e8.unk74[8], 0);
+    Hu3DMotionSet(data_ov075_021986e8.unk74[8], 0, data_ov075_021986e8.unkA0[15]);
+    Hu3DMotionLoopSet(data_ov075_021986e8.unk74[8], 0, 1);
+    Hu3DMotionPlaySet(data_ov075_021986e8.unk74[8], 1);
+    Hu3DMotionBlendSet(data_ov075_021986e8.unk74[8], 0);
+    Hu3DObjRotSet(data_ov075_021986e8.unk74[8], 0, 0, 0);
 }
 
 void func_ov075_0217c480(s32 space) {
@@ -258,10 +258,10 @@ void func_ov075_0217c480(s32 space) {
 
     data_ov075_021986e8.unk120 = 1;
     player = func_0204b47c(func_0204a8a4());
-    for (i = 0; i < data_020aa61c; i++) {
+    for (i = 0; i < mbPlayerNum; i++) {
         func_0204be4c(i);
     }
-    func_02026cdc();
+    HuWHPlayerSync();
     data_ov075_02198560.unk0 = frandmod(100);
     func_0203a424(0, &data_ov075_02198560.unk0, 1);
     switch (func_02048a24(player)) {
@@ -283,7 +283,7 @@ void func_ov075_0217c480(s32 space) {
     } else {
         data_ov075_021986e8.unk124 = 0;
     }
-    node = func_02012e14(func_02011300(data_ov075_021986e8.unk74[0], 15));
+    node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(data_ov075_021986e8.unk74[0], 15));
     VEC_Set(&nodePos, node->unk24.x, node->unk24.y, node->unk24.z);
     func_02033ce0(player, 0, &playerPos);
     VEC_Subtract(&nodePos, &playerPos, &diff);
@@ -298,7 +298,7 @@ void func_ov075_0217c480(s32 space) {
     func_02036828();
     func_0203c890(space, &pos);
     func_ov075_0217c208(player);
-    data_0214c674(&nodePos, -0x1e000, 0, 0x1f4000, 30);
+    mbCameraFocusPosSet(&nodePos, -0x1e000, 0, 0x1f4000, 30);
     pos.x += (fx32)((FX_SinIdx(0) * 0x6487FLL + 0x80000) >> 20) * 10;
     pos.z += (fx32)((FX_CosIdx(0) * 0x6487FLL + 0x80000) >> 20) * 10;
     func_ov075_0217bce4(&pos);
@@ -313,7 +313,7 @@ void func_ov075_0217c480(s32 space) {
         }
         HuPrcSleep(HuPrcCurrentGet(), 1);
     }
-    data_0214c67c(func_0204b47c(func_0204a8a4()), 1, 15, 1);
+    mbCameraFocusViewSet(func_0204b47c(func_0204a8a4()), 1, 15, 1);
     if (data_ov075_021986e8.unk124 != 0) {
         coins = func_0204bec0(player);
         if (coins > 10) {
@@ -332,7 +332,7 @@ void func_ov075_0217c480(s32 space) {
         HuPrcSleep(HuPrcCurrentGet(), 10);
         func_02036314(data_ov075_021986e8.unk125, 0);
         func_0204befc(player, -coins);
-        data_0214c634(player, -coins, 0);
+        mbCoinNumCreate(player, -coins, 0);
         motion = 9;
     } else {
         func_0203a774(player);
@@ -349,6 +349,6 @@ void func_ov075_0217c480(s32 space) {
     func_020332b0(player, (s8)motion, 0, 5);
     func_02033810(player);
     if (coins != 0) {
-        data_0214c640(player);
+        mbCoinNumWait(player);
     }
 }

@@ -4,5 +4,5 @@ func_ov083_0217bcb8 kind:function(arm,size=0x40) addr:0x0217bcb8
 func_ov083_0217bcf8 kind:function(arm,size=0x290) addr:0x0217bcf8
 func_ov083_0217bf88 kind:function(arm,size=0x16c) addr:0x0217bf88
 func_ov083_0217c0f4 kind:function(arm,size=0xb4) addr:0x0217c0f4
-func_ov083_0217c1a8 kind:function(arm,size=0x5c) addr:0x0217c1a8
+Logo_Run kind:function(arm,size=0x5c) addr:0x0217c1a8
 data_ov083_0217c220 kind:data(any) addr:0x0217c220
