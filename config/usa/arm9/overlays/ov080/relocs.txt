@@ -1346,8 +1346,8 @@ from:0x021865f8 kind:arm_call to:0x0205e1e0 module:main
 from:0x02186710 kind:arm_call to:0x0205d78c module:main
 from:0x02186748 kind:arm_call to:0x0205e15c module:main
 from:0x021867a8 kind:arm_call to:0x0205e100 module:main
-from:0x02186824 kind:load to:0x020bfc98 module:main
-from:0x02186828 kind:load to:0x020bfd18 module:main
+from:0x02186824 kind:load to:0x020bfacc add:0x1cc module:main
+from:0x02186828 kind:load to:0x020bfacc add:0x24c module:main
 from:0x02186834 kind:arm_call to:0x0201eb44 module:main
 from:0x0218683c kind:arm_call to:0x0201e770 module:main
 from:0x02186840 kind:arm_call to:0x0201e6b8 module:main

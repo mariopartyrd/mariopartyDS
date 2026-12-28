@@ -11,12 +11,11 @@ func_ov084_0217c118 kind:function(arm,size=0x290) addr:0x0217c118
 func_ov084_0217c3a8 kind:function(arm,size=0xc8) addr:0x0217c3a8
 func_ov084_0217c470 kind:function(arm,size=0x20c) addr:0x0217c470
 func_ov084_0217c67c kind:function(arm,size=0x620) addr:0x0217c67c
-func_ov084_0217cc9c kind:function(arm,size=0x2d8) addr:0x0217cc9c
-func_ov084_0217cf74 kind:function(arm,size=0x24) addr:0x0217cf74
-func_ov084_0217cf98 kind:function(arm,size=0xc) addr:0x0217cf98
-func_ov084_0217cfa4 kind:function(arm,size=0x228) addr:0x0217cfa4
+Title_Run kind:function(arm,size=0x2d8) addr:0x0217cc9c
+Title_OvlStart kind:function(arm,size=0x24) addr:0x0217cf74
+Title_OvlEnd kind:function(arm,size=0xc) addr:0x0217cf98
+DemoCall_Run kind:function(arm,size=0x228) addr:0x0217cfa4
 data_ov084_0217d1cc kind:data(any) addr:0x0217d1cc
-data_ov084_0217d1e0 kind:data(any) addr:0x0217d1e0 ambiguous
 data_ov084_0217d1e4 kind:data(any) addr:0x0217d1e4
 data_ov084_0217d240 kind:data(any) addr:0x0217d240
 data_ov084_0217d248 kind:data(any) addr:0x0217d248

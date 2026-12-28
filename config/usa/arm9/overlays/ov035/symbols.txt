@@ -3,8 +3,8 @@ func_ov035_0215bb74 kind:function(arm,size=0x1c) addr:0x0215bb74
 func_ov035_0215bb90 kind:function(arm,size=0x14) addr:0x0215bb90
 func_ov035_0215bba4 kind:function(arm,size=0xc4) addr:0x0215bba4
 func_ov035_0215bc68 kind:function(arm,size=0x14) addr:0x0215bc68
-func_ov035_0215bc7c kind:function(arm,size=0x84) addr:0x0215bc7c
-func_ov035_0215bd00 kind:function(arm,size=0x78) addr:0x0215bd00
+PhasePush kind:function(arm,size=0x84) addr:0x0215bc7c
+PhasePop kind:function(arm,size=0x78) addr:0x0215bd00
 func_ov035_0215bd78 kind:function(arm,size=0xc0) addr:0x0215bd78
 func_ov035_0215be38 kind:function(arm,size=0x3c) addr:0x0215be38
 func_ov035_0215be74 kind:function(arm,size=0xdc) addr:0x0215be74
@@ -44,7 +44,7 @@ func_ov035_0215d2c8 kind:function(arm,size=0x1c) addr:0x0215d2c8
 func_ov035_0215d2e4 kind:function(arm,size=0x8) addr:0x0215d2e4
 func_ov035_0215d2ec kind:function(arm,size=0xd4) addr:0x0215d2ec
 func_ov035_0215d3c0 kind:function(arm,size=0x30) addr:0x0215d3c0
-func_ov035_0215d3f0 kind:function(arm,size=0x6c) addr:0x0215d3f0
+ItemInitPos kind:function(arm,size=0x6c) addr:0x0215d3f0
 func_ov035_0215d45c kind:function(arm,size=0x44) addr:0x0215d45c
 func_ov035_0215d4a0 kind:function(arm,size=0x35c) addr:0x0215d4a0
 func_ov035_0215d7fc kind:function(arm,size=0x10) addr:0x0215d7fc
@@ -94,9 +94,9 @@ func_ov035_02163018 kind:function(arm,size=0x48) addr:0x02163018
 func_ov035_02163060 kind:function(arm,size=0x34) addr:0x02163060
 func_ov035_02163094 kind:function(arm,size=0x24) addr:0x02163094
 func_ov035_021630b8 kind:function(arm,size=0x160) addr:0x021630b8
-func_ov035_02163218 kind:function(arm,size=0x20c) addr:0x02163218
-func_ov035_02163424 kind:function(arm,size=0x98) addr:0x02163424
-func_ov035_021634bc kind:function(arm,size=0x58) addr:0x021634bc
+mg203_Run kind:function(arm,size=0x20c) addr:0x02163218
+mg203_OvlStart kind:function(arm,size=0x98) addr:0x02163424
+mg203_OvlEnd kind:function(arm,size=0x58) addr:0x021634bc
 data_ov035_02163518 kind:data(any) addr:0x02163518
 data_ov035_02163530 kind:data(any) addr:0x02163530
 data_ov035_02163532 kind:data(any) addr:0x02163532
