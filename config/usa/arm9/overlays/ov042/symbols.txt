@@ -128,9 +128,7 @@ data_ov042_02163fb0 kind:data(any) addr:0x02163fb0
 data_ov042_02163fc0 kind:data(any) addr:0x02163fc0 ambiguous
 data_ov042_0216402c kind:data(any) addr:0x0216402c ambiguous
 data_ov042_02164274 kind:data(any) addr:0x02164274
-data_ov042_0216444b kind:data(any) addr:0x0216444b
 data_ov042_02164538 kind:data(any) addr:0x02164538
-data_ov042_021646c3 kind:data(any) addr:0x021646c3
 data_ov042_02164820 kind:data(any) addr:0x02164820
 data_ov042_0216497c kind:data(any) addr:0x0216497c ambiguous
 data_ov042_02164a8c kind:data(any) addr:0x02164a8c ambiguous

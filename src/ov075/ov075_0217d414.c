@@ -28,7 +28,7 @@ void func_ov075_0217d414(void) {
     s32 i;
     void *model;
     UnkStruct_02012e14 *node;
-    UnkStruct_ov075_021986e8 *data = &data_ov075_021986e8;
+    UnkStruct_ov075_021986e8 *data = &bd01Work;
 
     for (i = 0; i < 2; i++) {
         if (i == 0) {
@@ -37,7 +37,7 @@ void func_ov075_0217d414(void) {
             model = Hu3DModelLink(data->unk74[3], 0);
         }
         node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(data->unk74[0], data_ov075_02198104[i]));
-        func_ov075_021976dc(model, data->unkA0[5], 1, 1);
+        bd01ev_MotionCreate(model, data->unkA0[5], 1, 1);
         Hu3DObjPosSet(model, node->unk24.x, node->unk24.y, node->unk24.z);
         Hu3DModelCullOffSet(model, 1, 1);
         data->unk110[i] = model;
@@ -52,7 +52,7 @@ void func_ov075_0217d4bc(void) {
     void *model;
     UnkStruct_ov075_021986e8 *data;
 
-    data = &data_ov075_021986e8;
+    data = &bd01Work;
     for (i = 0; i < 2; i++) {
         model = data->unk110[i];
         Hu3DMotionSet(model, 0, data->unkA0[5]);
@@ -72,7 +72,7 @@ s32 func_ov075_0217d550(s32 a, void *model) {
     work->unk04 = 0;
     work->unk02 = 0;
     work->unk01 = a;
-    work->unk24 = data_0214c75c(0);
+    work->unk24 = mbCoinCreate(0);
     work->unk28 = Hu3DRootObjCreate(work->unk24);
     Hu3DObjMtxSet(work->unk28, 1, Hu3DObjWorldMtxGet(Hu3DModelObjGet(model, 1)));
     Hu3DModelDispSet(work->unk28, 0);
@@ -90,7 +90,7 @@ void func_ov075_0217d604(void *arg) {
 }
 
 s16 func_ov075_0217d630(s32 player, s32 index) {
-    void *model = data_ov075_021986e8.unk110[index];
+    void *model = bd01Work.unk110[index];
     UnkStruct_ov075_0217d604 bone = {0};
     s16 count = 0;
     s32 touching = 0;
@@ -123,7 +123,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
         if (playing != 0) {
             if (Hu3DMotionEndCheck(model, diff) != 0) {
                 if (distance < 0x140) {
-                    Hu3DMotionSet(model, diff, data_ov075_021986e8.unkA0[5]);
+                    Hu3DMotionSet(model, diff, bd01Work.unkA0[5]);
                     Hu3DMotionLoopSet(model, diff, 1);
                     Hu3DMotionSpeedSet(model, diff, 0x1000);
                     Hu3DMotionTimeSet(model, diff, diff);
@@ -137,7 +137,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
             }
         } else if (distance >= 0x140) {
             HuAudFXPlay(0x68, 8, 0x7f, diff, NULL);
-            Hu3DMotionSet(model, diff, data_ov075_021986e8.unkA0[6]);
+            Hu3DMotionSet(model, diff, bd01Work.unkA0[6]);
             Hu3DMotionLoopSet(model, diff, diff);
             Hu3DMotionTimeSet(model, diff, diff);
             Hu3DMotionPlaySet(model, 1);
@@ -229,7 +229,7 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
 			}
 			HuPrcSleep(HuPrcCurrentGet(), 1);
 		}
-        Hu3DMotionSet(model, 0, data_ov075_021986e8.unkA0[5]);
+        Hu3DMotionSet(model, 0, bd01Work.unkA0[5]);
         Hu3DMotionLoopSet(model, 0, 1);
         Hu3DMotionPlaySet(model, 1);
     }
@@ -238,25 +238,25 @@ s16 func_ov075_0217d630(s32 player, s32 index) {
 }
 
 void func_ov075_0217dba4(s32 space, s32 index) {
-    UnkStruct_ov075_021986e8 *data = &data_ov075_021986e8;
-    s32 player = func_0204b47c(func_0204a8a4());
-    void *model = data_ov075_021986e8.unk110[index];
+    UnkStruct_ov075_021986e8 *data = &bd01Work;
+    s32 player = GwMBCurPlayerGet(GwMBSaveModeGet());
+    void *model = bd01Work.unk110[index];
     UnkStruct_02012e14 *node;
     VecFx32 pos;
     s16 coins;
 
     HuWHPlayerSync();
     data_ov075_02198568.unk0 = frandmod(100);
-    func_0203a424(0, &data_ov075_02198568.unk0, 1);
-    func_02033990(player, 0, 15, 1, data_0214c734);
-    func_02033840(player);
-    if (func_0204b504(player)) {
+    mbDataSend(0, &data_ov075_02198568.unk0, 1);
+    MPPlayerRunSet(player, 0, 15, 1, mbPlayerPosFixMotPlay);
+    MPPlayerRunWait(player);
+    if (GwPlayerTypeGet(player)) {
         func_ov075_0217df58(player, func_ov075_0217def0(player, data_ov075_02198568.unk0));
         return;
     }
-    func_02049fcc(0x41);
-    func_02036828();
-    node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(data_ov075_021986e8.unk74[0], data_ov075_02198104[index]));
+    GwCollectMapCountUp(0x41);
+    MPCameraIdleSet();
+    node = Hu3DObjWorldMtxGet(Hu3DModelObjGet(bd01Work.unk74[0], data_ov075_02198104[index]));
     VEC_Set(&pos, node->unk24.x, node->unk24.y + 0xa000, node->unk24.z);
     mbCameraFocusPosSet(&pos, -0x19000, 0, 0xfa000, 60);
     HuAudFXPlay(0x68, 0x11, 0x7f, 0, NULL);
@@ -274,12 +274,12 @@ void func_ov075_0217dba4(s32 space, s32 index) {
     Hu3DMotionLoopSet(model, 0, 1);
     Hu3DMotionPlaySet(model, 1);
     Hu3DObjScaleSet(Hu3DModelObjGet(model, 3), 0, 0, 0);
-    func_0203a774(player);
-    func_0203a8a8(0x70000, 0);
-    func_0203a8a8(0x70001, 0);
-    func_0203a8b8();
+    mbMessOpen(player);
+    mbMessSet(0x70000, 0);
+    mbMessSet(0x70001, 0);
+    mbMessClose();
     coins = func_ov075_0217d630(player, index);
-    mbCameraFocusViewSet(func_0204b47c(func_0204a8a4()), 1, 15, 1);
+    mbCameraFocusViewSet(GwMBCurPlayerGet(GwMBSaveModeGet()), 1, 15, 1);
     func_ov075_0217df58(player, coins);
 }
 
@@ -321,7 +321,7 @@ void func_ov075_0217ded4(UnkStruct_02020fdc *obj) {
 s32 func_ov075_0217def0(s32 player, s32 roll) {
     s32 base[4] = {10, 13, 16, 19};
     s32 range[4] = {10, 9, 6, 4};
-    s32 index = func_0204b558(player);
+    s32 index = GwPlayerComDifGet(player);
 
     return base[index] + roll % range[index];
 }
@@ -329,15 +329,15 @@ s32 func_ov075_0217def0(s32 player, s32 roll) {
 void func_ov075_0217df58(s32 player, s16 coins) {
     HuWHPlayerSync();
     data_ov075_02198568.unk2 = coins;
-    func_0203a424(0, &data_ov075_02198568.unk2, 2);
+    mbDataSend(0, &data_ov075_02198568.unk2, 2);
     if (data_ov075_02198568.unk2 != 0) {
-        func_0204befc(player, data_ov075_02198568.unk2);
+        GwPlayerCoinAdd(player, data_ov075_02198568.unk2);
         mbCoinNumCreate(player, data_ov075_02198568.unk2, 0);
-        func_020332b0(player, 8, 0, 5);
+        MPPlayerMotionShiftSet(player, 8, 0, 5);
         mbCoinNumWait(player);
     } else {
-        func_020332b0(player, 9, 0, 5);
+        MPPlayerMotionShiftSet(player, 9, 0, 5);
     }
-    func_02033810(player);
+    MPPlayerMotionWait(player);
     HuPrcSleep(HuPrcCurrentGet(), 60);
 }
