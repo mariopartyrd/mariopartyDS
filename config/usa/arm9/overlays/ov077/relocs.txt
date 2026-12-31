@@ -1,5 +1,5 @@
 from:0x0217bb50 kind:arm_call to:0x02036314 module:main
-from:0x0217bb68 kind:load to:0x02199034 module:overlay(77)
+from:0x0217bb68 kind:load to:0x02198f60 add:0xd4 module:overlay(77)
 from:0x0217bbc8 kind:arm_call to:0x02035ccc module:main
 from:0x0217bbd0 kind:arm_call to:0x0204b504 module:main
 from:0x0217bbe0 kind:arm_call to:0x02049fcc module:main
@@ -10,15 +10,15 @@ from:0x0217bd20 kind:arm_call to:0x02033c68 module:main
 from:0x0217bd64 kind:arm_call to:0x02021010 module:main
 from:0x0217bd70 kind:load to:0x020a2f90 module:main
 from:0x0217bd74 kind:load to:0x0214c774 module:main
-from:0x0217bdb0 kind:load to:0x02199034 module:overlay(77)
+from:0x0217bdb0 kind:load to:0x02198f60 add:0xd4 module:overlay(77)
 from:0x0217bdb4 kind:load to:0x02198f60 module:overlay(77)
 from:0x0217be00 kind:arm_call to:0x020331e8 module:main
-from:0x0217be08 kind:load to:0x02199034 module:overlay(77)
+from:0x0217be08 kind:load to:0x02198f60 add:0xd4 module:overlay(77)
 from:0x0217be0c kind:load to:0x02198f60 module:overlay(77)
 from:0x0217be28 kind:arm_call to:0x02020fdc module:main
 from:0x0217be4c kind:load to:0x0217bb6c module:overlay(77)
 from:0x0217be50 kind:load to:0x0217bb40 module:overlay(77)
-from:0x0217be54 kind:load to:0x02199034 module:overlay(77)
+from:0x0217be54 kind:load to:0x02198f60 add:0xd4 module:overlay(77)
 from:0x0217bea0 kind:arm_call to:0x02010538 module:main
 from:0x0217beb4 kind:arm_call to:0x0201059c module:main
 from:0x0217becc kind:arm_call to:0x02010658 module:main
@@ -4676,7 +4676,7 @@ from:0x021969b4 kind:arm_call to:0x0201bb84 module:main
 from:0x021969c0 kind:arm_call to:0x0201b898 module:main
 from:0x021969d0 kind:arm_call to:0x0201bb1c module:main
 from:0x021969ec kind:load to:0x0214c62c module:main
-from:0x021969f0 kind:load to:0x02199058 module:overlay(77)
+from:0x021969f0 kind:load to:0x02198f60 add:0xf8 module:overlay(77)
 from:0x021969f4 kind:load to:0x0214c5d0 module:main
 from:0x021969f8 kind:load to:0x021987a8 module:overlay(77)
 from:0x021969fc kind:load to:0x0214c580 module:main
@@ -4687,13 +4687,13 @@ from:0x02196a0c kind:load to:0x020a1eb4 module:main
 from:0x02196a44 kind:arm_call to:0x0201b7bc module:main
 from:0x02196a70 kind:arm_call to:0x0201c034 module:main
 from:0x02196a8c kind:load to:0x0214c630 module:main
-from:0x02196a90 kind:load to:0x02199058 module:overlay(77)
+from:0x02196a90 kind:load to:0x02198f60 add:0xf8 module:overlay(77)
 from:0x02196a94 kind:load to:0x0214c5d4 module:main
 from:0x02196ae0 kind:arm_call to:0x0201b898 module:main
 from:0x02196af4 kind:arm_call to:0x0201bcec module:main
 from:0x02196b00 kind:arm_call to:0x0201b898 module:main
 from:0x02196b14 kind:arm_call to:0x0201bcec module:main
-from:0x02196b20 kind:load to:0x02199058 module:overlay(77)
+from:0x02196b20 kind:load to:0x02198f60 add:0xf8 module:overlay(77)
 from:0x02196b30 kind:arm_call to:0x0201d104 module:main
 from:0x02196b78 kind:arm_call to:0x0201d5d4 module:main
 from:0x02196b8c kind:arm_call to:0x0201d698 module:main
@@ -4870,7 +4870,7 @@ from:0x02197714 kind:load to:0x0214c57c module:main
 from:0x02197718 kind:load to:0x02198f60 module:overlay(77)
 from:0x0219771c kind:load to:0x02198ddc module:overlay(77)
 from:0x02197720 kind:load to:0x02198a68 module:overlay(77)
-from:0x02197724 kind:load to:0x02198fdc module:overlay(77)
+from:0x02197724 kind:load to:0x02198ddc add:0x200 module:overlay(77)
 from:0x02197728 kind:load to:0x0214c7c5 module:main
 from:0x0219772c kind:load to:0x0219898c module:overlay(77)
 from:0x02197730 kind:load to:0x021989a4 module:overlay(77)
@@ -4991,7 +4991,7 @@ from:0x0219809c kind:arm_call to:0x02032fa8 module:main
 from:0x021980b4 kind:arm_call to:0x0204a8a4 module:main
 from:0x021980b8 kind:arm_call to:0x0204b47c module:main
 from:0x021980bc kind:arm_call to:0x02032fe4 module:main
-from:0x021980c4 kind:load to:0x02198fdc module:overlay(77)
+from:0x021980c4 kind:load to:0x02198ddc add:0x200 module:overlay(77)
 from:0x021980c8 kind:load to:0x02198f60 module:overlay(77)
 from:0x021980d0 kind:arm_call to:0x02198060 module:overlay(77)
 from:0x021980f0 kind:arm_call to:0x0203baec module:main

@@ -1681,15 +1681,9 @@ from:0x02168b14 kind:load to:0x02169248 module:overlay(57)
 from:0x02168b24 kind:load to:0x02168abc module:overlay(57)
 from:0x02168b5c kind:load to:0x02169248 module:overlay(57)
 from:0x02168b6c kind:load to:0x02168b28 module:overlay(57)
-from:0x02168b74 kind:load to:0x020f0001 module:main
 from:0x02168b90 kind:load to:0x02168ee8 module:overlay(57)
-from:0x02168b98 kind:load to:0x020f0001 module:main
 from:0x02168bb4 kind:load to:0x02168f54 module:overlay(57)
 from:0x02168bfc kind:load to:0x02168e80 module:overlay(57)
-from:0x02168c04 kind:load to:0x020f0001 module:main
-from:0x02168c2c kind:load to:0x020f0001 module:main
-from:0x02168c54 kind:load to:0x020f0001 module:main
-from:0x02168c7c kind:load to:0x020f0001 module:main
 from:0x02168e50 kind:load to:0x02168088 module:overlay(57)
 from:0x02168e54 kind:load to:0x0216808c module:overlay(57)
 from:0x02168e58 kind:load to:0x021680bc module:overlay(57)

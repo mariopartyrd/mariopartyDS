@@ -1167,7 +1167,7 @@ from:0x021824b4 kind:arm_call to:0x021810e0 module:overlay(96)
 from:0x021824c0 kind:arm_call to:0x0201815c module:main
 from:0x021824d4 kind:arm_call to:0x0201e1e8 module:main
 from:0x021824e0 kind:load to:0x021828c0 module:overlay(96)
-from:0x021824e4 kind:load to:0x0214d1d4 module:main
+from:0x021824e4 kind:load to:0x0214ca38 add:0x79c module:main
 from:0x021824e8 kind:load to:0x020cd4f0 module:main
 from:0x02182500 kind:load to:0x021828c0 module:overlay(96)
 from:0x02182504 kind:load to:0x020097a4 module:main

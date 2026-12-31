@@ -1801,7 +1801,7 @@ from:0x0216af00 kind:load to:0x02171840 module:overlay(73)
 from:0x0216af0c kind:load to:0x0216dd04 module:overlay(73)
 from:0x0216af1c kind:load to:0x0216af28 module:overlay(73)
 from:0x0216af20 kind:load to:0x0214d214 module:main
-from:0x0216af24 kind:load to:0x0214d1d4 module:main
+from:0x0216af24 kind:load to:0x0214ca38 add:0x79c module:main
 from:0x0216af64 kind:arm_call to:0x02020c74 module:main
 from:0x0216af90 kind:arm_call to:0x02020c74 module:main
 from:0x0216afb4 kind:arm_call to:0x02020c74 module:main

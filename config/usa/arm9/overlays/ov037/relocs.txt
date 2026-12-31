@@ -636,7 +636,6 @@ from:0x021610f0 kind:load to:0x021624d0 module:overlay(37)
 from:0x021610f4 kind:load to:0x02162518 module:overlay(37)
 from:0x021610fc kind:load to:0x021624c0 module:overlay(37)
 from:0x02161100 kind:load to:0x02162508 module:overlay(37)
-from:0x02161104 kind:load to:0x02130008 module:main
 from:0x02161108 kind:load to:0x0216257c module:overlay(37)
 from:0x0216110c kind:load to:0x0216256c module:overlay(37)
 from:0x02161194 kind:arm_call to:0x02020c74 module:main

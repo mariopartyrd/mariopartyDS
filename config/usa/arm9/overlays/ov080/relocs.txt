@@ -1504,7 +1504,7 @@ from:0x021871b8 kind:arm_call to:0x02027028 module:main
 from:0x021871cc kind:arm_call to:0x02004014 module:main
 from:0x021871d0 kind:arm_call to:0x020040b0 module:main
 from:0x021871e0 kind:arm_call to:0x02018264 module:main
-from:0x021871e8 kind:load to:0x0214ca5c module:main
+from:0x021871e8 kind:load to:0x0214ca38 add:0x24 module:main
 from:0x021871f0 kind:arm_call to:0x02026d84 module:main
 from:0x0218720c kind:arm_call to:0x021871c8 module:overlay(80)
 from:0x02187228 kind:arm_call to:0x0204a2e8 module:main

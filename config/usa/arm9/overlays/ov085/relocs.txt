@@ -309,7 +309,7 @@ from:0x0217d400 kind:load to:0x0218335c module:overlay(85)
 from:0x0217d404 kind:load to:0x02181174 module:overlay(85)
 from:0x0217d408 kind:load to:0x021812ae module:overlay(85)
 from:0x0217d40c kind:load to:0x021811f0 module:overlay(85)
-from:0x0217d410 kind:load to:0x0214ca3c module:main
+from:0x0217d410 kind:load to:0x0214ca38 add:0x4 module:main
 from:0x0217d42c kind:arm_call to:0x0218041c module:overlay(85)
 from:0x0217d438 kind:arm_call to:0x02180438 module:overlay(85)
 from:0x0217d444 kind:arm_call to:0x02180124 module:overlay(85)
@@ -388,7 +388,7 @@ from:0x0217d8ec kind:arm_call to:0x02181130 module:overlay(85)
 from:0x0217d900 kind:arm_call to:0x02019a0c module:main
 from:0x0217d908 kind:arm_call to:0x02019990 module:main
 from:0x0217d914 kind:load to:0x02183460 module:overlay(85)
-from:0x0217d918 kind:load to:0x0214ca3c module:main
+from:0x0217d918 kind:load to:0x0214ca38 add:0x4 module:main
 from:0x0217d94c kind:load to:0x02183460 module:overlay(85)
 from:0x0217d950 kind:load to:0x021833e4 module:overlay(85)
 from:0x0217d974 kind:load to:0x02183460 module:overlay(85)
@@ -945,22 +945,6 @@ from:0x021811bc kind:load to:0x021833c0 module:overlay(85)
 from:0x021811c0 kind:load to:0x021833c8 module:overlay(85)
 from:0x021811c4 kind:load to:0x021833d8 module:overlay(85)
 from:0x021811c8 kind:load to:0x021833d0 module:overlay(85)
-from:0x02181a38 kind:load to:0x02090009 module:main
-from:0x02181b94 kind:load to:0x020a0002 module:main
-from:0x02181d80 kind:load to:0x02090009 module:main
-from:0x02181edc kind:load to:0x020a0002 module:main
-from:0x021820c8 kind:load to:0x0209000a module:main
-from:0x02182224 kind:load to:0x02090004 module:main
-from:0x02182410 kind:load to:0x0209000a module:main
-from:0x0218256c kind:load to:0x02090004 module:main
-from:0x02182758 kind:load to:0x0209000a module:main
-from:0x021828b4 kind:load to:0x02090004 module:main
-from:0x02182aa0 kind:load to:0x02090009 module:main
-from:0x02182bfc kind:load to:0x020a0004 module:main
-from:0x02182de8 kind:load to:0x02090009 module:main
-from:0x02182f44 kind:load to:0x020a0003 module:main
-from:0x02183130 kind:load to:0x02090009 module:main
-from:0x0218328c kind:load to:0x020a0002 module:main
 from:0x021833e4 kind:load to:0x0218190a module:overlay(85)
 from:0x021833e8 kind:load to:0x02181c52 module:overlay(85)
 from:0x021833ec kind:load to:0x02181f9a module:overlay(85)

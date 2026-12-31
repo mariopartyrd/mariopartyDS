@@ -63,7 +63,7 @@ typedef struct UnkStruct_ov075_021986e8 {
     /* 0x125 */ s8 unk125;
 } UnkStruct_ov075_021986e8;
 
-extern UnkStruct_ov075_021986e8 data_ov075_021986e8;
+extern UnkStruct_ov075_021986e8 bd01Work;
 
 void *Hu3DModelObjGet(void *model, s32 index);
 UnkStruct_02012e14 *Hu3DObjWorldMtxGet(void *model);
@@ -78,9 +78,9 @@ void Hu3DMotionLoopSet(void *model, s32 a, s32 b);
 void Hu3DModelDispSet(void *model, s32 a);
 void Hu3DMotionPlaySet(void *model, s32 a);
 void Hu3DModelCullOffSet(void *model, s32 a, s32 b);
-void func_02033c68(s32 player, s32 b, fx32 x, fx32 y, fx32 z);
-void func_02033ca8(s32 player, s32 b, VecFx32 *pos);
-void func_02033ce0(s32 player, s32 b, VecFx32 *pos);
+void MPPlayerXFormSet(s32 player, s32 b, fx32 x, fx32 y, fx32 z);
+void MPPlayerXFormGet(s32 player, s32 b, VecFx32 *pos);
+void MPPlayerXFormSetV(s32 player, s32 b, VecFx32 *pos);
 void Hu3DObjPosSet(void *model, fx32 x, fx32 y, fx32 z);
 void Hu3DObjRotSet(void *model, s32 x, s32 y, s32 z);
 void Hu3DObjScaleSet(void *model, fx32 x, fx32 y, fx32 z);
@@ -89,26 +89,26 @@ UnkStruct_02020fdc *omAddObj(s32 priority, void (*func)(UnkStruct_02020fdc *), v
 void omDelObj(UnkStruct_02020fdc *obj);
 void HuMemClear(void *ptr, s32 size);       // clears memory
 void HuAudFXPlay(s32 a, u16 b, s32 c, s32 d, s16 *handle);
-void func_02036314(s32 a, s32 b);
-void func_02036390(VecFx32 *pos, fx32 a);
-s8 func_020363dc(s8 a);
+void MPEffectKill(s32 a, s32 b);
+void MPEffectDustCreate(VecFx32 *pos, fx32 a);
+s8 MPEffectSweatCreate(s8 a);
 void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);              // VEC_Add
 void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);              // VEC_Subtract
 void VEC_MultAdd(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);  // VEC_MultAdd
 fx32 FX_Atan2(fx32 y, fx32 x);                                                 // FX_Atan2
 
 extern s8 mbPlayerNum;
-extern s32 data_0214c734;
+extern s32 mbPlayerPosFixMotPlay;
 extern void (*mbCoinNumCreate)(s32 player, s32 a, s32 b);
 extern void (*mbCoinNumWait)(s32 player);
 extern void (*mbCameraFocusPosSet)(VecFx32 *pos, fx32 a, fx32 b, fx32 c, s32 d);
 extern void (*mbCameraFocusViewSet)(s32 player, s32 a, s32 b, s32 c);
-extern void (*data_0214c728)(s32 player, fx32 a, s32 b, s32 c);
-extern void (*data_0214c76c)(s32 player, s32 a);
-extern void (*data_0214c778)(s32 player);
+extern void (*mbPlayerKnockbackExec)(s32 player, fx32 a, s32 b, s32 c);
+extern void (*mbCoinBonusCreate)(s32 player, s32 a);
+extern void (*mbCoinBonusWait)(s32 player);
 extern void (*mbCoinNumCreateType)(s32 player, s32 coins, s32 a, s32 b, s32 c);
 extern void (*mbCameraFocusPlayerSet)(VecFx32 *pos, s32 a, s32 b);
-extern void (*data_0214c714)(s32 space, s32 a);
+extern void (*mbPlayerPosFixPosSet)(s32 space, s32 a);
 
 typedef struct UnkStruct_0214c580 {
     /* 0x000 */ u8 unk000[0x33A];
@@ -120,26 +120,26 @@ extern UnkStruct_0214c580 *mbWork;
 extern s8 data_ov075_02198100[3];
 extern s32 data_ov075_02198104[2];
 
-extern void *(*data_0214c75c)(s32 a);
-extern s32 (*data_0214c754)(s32 player, s32 x, s32 y, s32 size);
+extern void *(*mbCoinCreate)(s32 a);
+extern s32 (*mbTouchCircleCheck)(s32 player, s32 x, s32 y, s32 size);
 
 void Hu3DModelKill(void *model);
 void Hu3DMotionSpeedSet(void *model, s32 a, s32 b);
 void Hu3DMotionTimeSet(void *model, s32 a, s32 b);
 void *Hu3DModelLink(void *model, s32 a);
 s32 HuPadTouchDownChk(s8 player);
-s32 func_0204b504(s32 player);
-s32 func_0204b558(s32 player);
-void func_02049fcc(s32 a);
-void func_02036ac0(VecFx32 *pos, fx32 a, fx32 b, fx32 c, s32 d);
-void func_020365f8(void);
-void func_0203c948(s8 space, UnkStruct_ov075_021987c8 *out);
-s32 func_0203bb04(s32 a);
-void func_0203ba2c(s32 space);
-void func_0204be2c(s32 player, s32 space);
-s32 func_0203635c(s32 player);
-void func_020331e8(s32 player, s32 a, s32 b);
-void func_02033058(s32 player, s32 a);
+s32 GwPlayerTypeGet(s32 player);
+s32 GwPlayerComDifGet(s32 player);
+void GwCollectMapCountUp(s32 a);
+void MPCameraFocusRotSet(VecFx32 *pos, fx32 a, fx32 b, fx32 c, s32 d);
+void MPCameraMotionWait(void);
+void mbMasuEffectGet(s8 space, UnkStruct_ov075_021987c8 *out);
+s32 mbMasuIdSearchSafe(s32 a);
+void mbMasuGet(s32 space);
+void GwPlayerMasuSet(s32 player, s32 space);
+s32 MPEffectStunCreate(s32 player);
+void MPPlayerMotionSet(s32 player, s32 a, s32 b);
+void MPPlayerDispSet(s32 player, s32 a);
 void Hu3DMotionDeltaTimeSet(void *model, s32 a, s32 b);
 fx32 FX_Div(fx32 a, fx32 b);
 void *Hu3DRootObjCreate(void *model);
@@ -158,26 +158,26 @@ fx32 Hu3DMotionTimeGet(void *model, s32 a);
 void HuAudFXStop(s16 handle, s32 a);
 void HuAudFXLocalVarSet(s16 handle, s32 a, s8 volume);
 
-s32 func_0204a8a4(void);
-s32 func_0204b47c(s32 a);
-s8 func_0204be4c(s32 a);
-s16 func_0204bec0(s32 player);
-void func_0204befc(s32 player, s32 a);
+s32 GwMBSaveModeGet(void);
+s32 GwMBCurPlayerGet(s32 a);
+s8 GwPlayerMasuGet(s32 a);
+s16 GwPlayerCoinGet(s32 player);
+void GwPlayerCoinAdd(s32 player, s32 a);
 void HuWHPlayerSync(void);
 s16 frandmod(s32 max);
-void func_0203a424(s32 a, void *values, s32 type);
-s32 func_02048a24(s32 player);
-void func_02033840(s32 player);
-void func_02033810(s32 player);
-void func_02033990(s32 player, s32 a, s32 b, s32 c, s32 d);
-void func_020332b0(s32 player, s32 a, s32 b, s32 c);
-void func_02035ccc(s32 player, s32 a, s32 b, s32 c, s32 d);
-void func_0203a774(s32 player);
-void func_0203a944(s32 a);
-void func_0203a8a8(s32 a, s32 b);
-void func_0203a8b8(void);
-void func_02036828(void);
-s32 func_0203c890(s32 space, VecFx32 *pos);
+void mbDataSend(s32 a, void *values, s32 type);
+s32 GwPlayerRankGet(s32 player);
+void MPPlayerRunWait(s32 player);
+void MPPlayerMotionWait(s32 player);
+void MPPlayerRunSet(s32 player, s32 a, s32 b, s32 c, s32 d);
+void MPPlayerMotionShiftSet(s32 player, s32 a, s32 b, s32 c);
+void MPPlayerVoicePlay(s32 player, s32 a, s32 b, s32 c, s32 d);
+void mbMessOpen(s32 player);
+void mbMessSpeakerSet(s32 a);
+void mbMessSet(s32 a, s32 b);
+void mbMessClose(void);
+void MPCameraIdleSet(void);
+s32 mbMasuPosGet(s32 space, VecFx32 *pos);
 
 void func_ov075_0217bd0c(UnkStruct_ov075_0217bd10 *work);
 void func_ov075_0217bd10(UnkStruct_ov075_0217bd10 *work);
@@ -224,6 +224,6 @@ void func_ov075_0217e714(void);
 void func_ov075_0217e718(s32 space, s32 index);
 void func_ov075_0217e770(s32 space, s32 index);
 
-void func_ov075_021976dc(void *model, s32 a, s32 b, s32 c);
+void bd01ev_MotionCreate(void *model, s32 a, s32 b, s32 c);
 
 #endif

@@ -798,7 +798,3 @@ from:0x02161ec4 kind:arm_call to:0x0201ed28 module:main
 from:0x02161ed0 kind:arm_call to:0x0201eae4 module:main
 from:0x02161edc kind:arm_call to:0x0201ed88 module:main
 from:0x02161ee8 kind:arm_call to:0x0201ee50 module:main
-from:0x02162218 kind:load to:0x0211100f module:main
-from:0x02162258 kind:load to:0x0209110b module:main
-from:0x02162284 kind:load to:0x020f0903 module:main
-from:0x021622f0 kind:load to:0x020f0905 module:main
